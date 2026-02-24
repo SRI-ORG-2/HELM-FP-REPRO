@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: core-commissioning-profilinghandler
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: repro
+  template:
+    metadata:
+      labels:
+        app: repro
+    spec:
+      containers:
+        - name: {{ printf "%s-%s" .Chart.Name "profilinghandler" | quote }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy | quote }}
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 1000
